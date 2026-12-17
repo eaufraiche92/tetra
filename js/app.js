@@ -141,3 +141,12 @@ addEventListener('hashchange', route);
 document.addEventListener('click', e => { const l = e.target.closest('a[href^="#/"]'); if (l && l.getAttribute('href') === location.hash && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); route(); } });
 let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw && $('.stage')) { rw = innerWidth; const s = $('.stage'); s.outerHTML = stage(); } });
 route();
+
+/* GitHub Pages lets browsers keep an old page for ten minutes: ask for the current one, reload once if it changed */
+(async () => {
+  try {
+    const now = (await (await fetch(location.pathname, { cache: 'no-store' })).text()).match(/\w+\.(?:js|css)\?v=\w+/g)?.join();
+    const mine = [...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(x => (x.src || x.href).match(/\w+\.(?:js|css)\?v=\w+/)?.[0]).join();
+    if (now && now !== mine && sessionStorage.getItem('v') !== now && !$('.play')) { sessionStorage.setItem('v', now); location.reload(); }
+  } catch (e) { /* offline: keep playing */ }
+})();
