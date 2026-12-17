@@ -17,4 +17,6 @@ const LABEL = {
   st_p3: ['after initiation'], st_p4: ['after propagation'], st_p5: ['combination', 'one chain']
 };
 const labelOf = k => LABEL[k] || CH.flatMap(c => c.decks).flatMap(d => d.items).find(x => x[0] === k)?.slice(1) || [];
+/* a ranking (or a sequence): the same figures with a sign between them */
+const ranked = (ks, z, sign = '>') => `<div class="ranked">${ks.map((k, i) => `<span class="step">${named(k, z)}${i < ks.length - 1 ? `<b class="sign">${sign === '>' ? '&gt;' : sign}</b>` : ''}</span>`).join('')}</div>`;
 const named = (k, z) => { const [a, b] = labelOf(k); return `<figure class="named">${fig(k, z, a ? a.replace(/[_^{}]/g, '') : undefined)}${a ? `<figcaption><b>${fmt(a)}</b>${b ? `<small>${fmt(b)}</small>` : ''}</figcaption>` : ''}</figure>`; };

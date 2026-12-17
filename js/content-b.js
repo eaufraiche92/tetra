@@ -149,7 +149,7 @@ CH.push({
     { t: 'Reaction to electrophile', pairs: [['nitration', 'NO₂⁺'], ['sulfonation', 'SO₃'], ['Friedel-Crafts alkylation', 'R⁺'], ['Friedel-Crafts acylation', 'RCO⁺'], ['azo coupling', 'Ar–N₂⁺']] }
   ],
   order: [
-    { q: 'Rank by speed of S_{E}Ar', hi: 'Fastest', lo: 'Slowest', items: ['#m_aniline', '#m_anisole', '#m_toluene', '#m_benzene', '#m_chlorobenzene', '#m_nitrobenzene'], why: 'Strong +M, weaker +M, alkyl, nothing, halogen, –M.' }
+    { q: 'Rank by speed of S_{E}Ar', hi: 'Fastest', lo: 'Slowest', items: ['#m_aniline', '#m_anisole', '#m_toluene', '#m_benzene', '#m_chlorobenzene', '#m_nitrobenzene'], why: 'Strong +M > weaker +M > alkyl > nothing > halogen > –M.' }
   ],
   steps: [
     { q: 'General S_{E}Ar', s: [['st_w1', 'arene'], ['st_w2', 'Wheland complex'], ['st_w3', 'product']] },

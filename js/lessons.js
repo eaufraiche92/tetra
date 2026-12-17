@@ -9,7 +9,7 @@ function block(b, title) {
   if (b.k) return `<p class="keypt">${fmt(b.k)}</p>`;
   if (b.e) return `<p class="eq">${frac(b.e)}</p>`;
   if (b.m) return `<figure>${mech(b.m, 'Mechanism: ' + title.replace(/[_^{}]/g, ''))}${b.c ? `<figcaption>${fmt(b.c)}</figcaption>` : ''}</figure>`;
-  if (b.f) return `<figure><div class="line">${b.f.map(f => named(f, 1.1)).join('')}</div>${b.c ? `<figcaption>${fmt(b.c)}</figcaption>` : ''}</figure>`;
+  if (b.f) return `<figure><div class="line">${b.r ? ranked(b.f, 1, b.r) : b.f.map(f => named(f, 1.1)).join('')}</div>${b.c ? `<figcaption>${fmt(b.c)}</figcaption>` : ''}</figure>`;
   if (b.t) return `<div class="scroll" tabindex="0" role="group" aria-label="Table: ${title.replace(/[_^{}]/g, '')}"><table><thead><tr>${b.t[0].map(x => `<th scope="col">${fmt(x)}</th>`).join('')}</tr></thead><tbody>${b.t.slice(1).map(r => `<tr>${r.map(x => `<td>${cell(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   if (b.g) { const d = CH.flatMap(c => c.decks).find(x => x.id === b.g); return `<ul class="deck">${d.items.map(x => `<li>${fig(x[0], .95)}<span><b>${fmt(x[1])}</b>${x[2] ? `<small>${fmt(x[2])}</small>` : ''}</span></li>`).join('')}</ul>`; }
   return '';

@@ -147,7 +147,7 @@ function ranker(box, r, { q, hi, lo, items, tags, why }, done) {
   box.onclick = e => {
     if (fin) return; const b = e.target.closest('.tile');
     if (b) { const i = +b.dataset.i, k = pickd.indexOf(i); if (k >= 0) pickd.splice(k, 1); else pickd.push(i); paint(); return; }
-    if (e.target.id === 'chk') { fin = true; const ok = pickd.every((v, i) => v === i); $('.row', box).remove(); const wrap = $('.tiles', box), els = $$('.tile', box).sort((a, b) => a.dataset.i - b.dataset.i); els.forEach((b, i) => { b.disabled = true; b.classList.remove('on'); b.classList.add(pickd[i] === i ? 'good' : 'bad'); $('.no', b).textContent = i + 1; if (tags) $('em', b).innerHTML = tags[i]; wrap.append(b); }); done({ ok, why: (ok ? '' : 'The right order is shown above. ') + why }); }
+    if (e.target.id === 'chk') { fin = true; const ok = pickd.every((v, i) => v === i); $('.row', box).remove(); const wrap = $('.tiles', box); wrap.classList.add(tags ? 'then' : 'gt'); const els = $$('.tile', box).sort((a, b) => a.dataset.i - b.dataset.i); els.forEach((b, i) => { b.disabled = true; b.classList.remove('on'); b.classList.add(pickd[i] === i ? 'good' : 'bad'); $('.no', b).textContent = i + 1; if (tags) $('em', b).innerHTML = tags[i]; wrap.append(b); }); done({ ok, why: (ok ? '' : 'The right order is shown above. ') + why }); }
   };
 }
 

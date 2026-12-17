@@ -8,7 +8,7 @@ CH.push({
     { t: 'Phenyl is not benzyl', b: 'Phenyl is the ring itself, –C_{6}H_{5}. Benzyl has one more CH_{2}: –CH_{2}–C_{6}H_{5}. Same story for vinyl (–CH=CH_{2}) and allyl (–CH_{2}–CH=CH_{2}).', f: ['sub_ph', 'sub_bn', 'sub_vin', 'sub_all'] },
     { t: 'The butyl family', b: 'Isobutyl ends in a fork. sec-Butyl is attached through carbon 2. tert-Butyl is attached through a carbon that carries three CH_{3}.', f: ['sub_ibu', 'sub_sbu', 'sub_tbu'] },
     { t: 'Acids and aldehydes, C1 to C6', b: 'form-, acet-, propion-, butyr-, valer-, capro-. Add **-aldehyde**, **-ic acid**, **-ate** (ester or anion) or **-yl** (acyl group): acetaldehyde, acetic acid, acetate, acetyl.' },
-    { t: 'Leaving groups, best first', b: '**Triflate** OTf, then **mesylate** OMs, **tosylate** OTs, **trifluoroacetate** OTFA, **acetate** OAc.', f: ['lg_otf', 'lg_oms', 'lg_ots', 'lg_otfa', 'lg_oac'] },
+    { t: 'Leaving groups, best first', b: '**OTf > OMs > OTs > OTFA > OAc**. The more stable the anion, the better it leaves.', f: ['lg_otf', 'lg_oms', 'lg_ots', 'lg_otfa', 'lg_oac'], r: '>' },
     { t: 'Short names of reagents', b: 'Ac is acetyl, Bz is benzoyl, Ts is tosyl, Ms is mesyl, Tf is triflyl. Put Cl after them and you get the chloride: AcCl, BzCl, TsCl, MsCl.', f: ['rg_accl', 'rg_bzcl', 'rg_tscl', 'rg_mscl'] },
     { t: 'Diacids, C2 to C6', b: '**O**h **M**y **S**uch **G**ood **A**pples: oxalic, malonic, succinic, glutaric, adipic.', f: ['m_succinic', 'm_adipic'] }
   ],
@@ -46,7 +46,7 @@ CH.push({
     { t: 'Count the neighbours', b: 'Neighbours + lone pairs = 4: **sp^{3}**, tetrahedral, 109.5°. 3: **sp^{2}**, trigonal planar, 120°. 2: **sp**, linear, 180°.' },
     { t: 'The exception', b: 'An N or O next to a π system becomes sp^{2}. Its lone pair sits in a p orbital so that it can be delocalised. Think of amides.' },
     { t: 'Bond lengths and energies', b: 'C–C 1.54 Å, 347 kJ/mol. C=C 1.34 Å, 614. C≡C 1.21 Å, 839. A π bond is weaker than a σ bond, because side-on overlap is poorer.' },
-    { t: 'Draw an MO diagram', b: 'Place the fragment orbitals left and right, the more electronegative atom **lower**. Combine only matching symmetry. Order: **σ, π, π*, σ***. Fill from the bottom.' },
+    { t: 'Draw an MO diagram', b: 'Place the fragment orbitals left and right, the more electronegative atom **lower**. Combine only matching symmetry. Energy: **σ* > π* > π > σ**. Fill from the bottom.' },
     { t: 'Polar bonds', b: 'The bonding MO looks like the electronegative atom. The antibonding MO looks like carbon. That is why nucleophiles attack the **carbon** of C=O.' }
   ],
   decks: [],

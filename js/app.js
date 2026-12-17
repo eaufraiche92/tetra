@@ -62,7 +62,7 @@ function home() {
 function chapter(id) {
   const c = chap(id); if (!c) return home(); let k = 0;
   main.innerHTML = `<div class="wrap chap"><a class="back" href="#/">All chapters</a><header><div><h1>${c.t}</h1><p class="lead">${c.sub}. Slides ${c.course}.</p></div><div class="badge">${fig(c.fig, 1.1, '')}</div></header><div class="two"><section><h2>Learn it</h2><p class="sub">The key cards. For the whole story, <a href="#/course/${c.id}">read the lesson</a>.</p><div class="sheet" aria-live="polite"></div><div class="flip"><button class="txt" data-d="-1">Previous</button><span></span><button class="txt" data-d="1">Next</button></div></section><section><h2>Play it</h2><ul class="games">${modesOf(c).map(m => `<li><a href="#/c/${c.id}/${m.id}">${icon(m.id, best(c, m))}<span class="g"><strong>${m.t}</strong><small>${m.d}</small></span>${starRow(Store.s.best[c.id]?.[m.id] || 0)}</a></li>`).join('')}</ul></section></div></div>`;
-  const sheet = $('.sheet'), paint = () => { const x = c.cards[k]; sheet.innerHTML = `<h3>${fmt(x.t)}</h3><p>${fmt(x.b)}</p>${x.f ? `<div class="figs">${x.f.map(f => named(f, 1.05)).join('')}</div>` : ''}`; $('.flip span').textContent = `${k + 1} of ${c.cards.length}`; }; paint();
+  const sheet = $('.sheet'), paint = () => { const x = c.cards[k]; sheet.innerHTML = `<h3>${fmt(x.t)}</h3><p>${fmt(x.b)}</p>${x.f ? `<div class="figs">${x.r ? ranked(x.f, 1, x.r) : x.f.map(f => named(f, 1.05)).join('')}</div>` : ''}`; $('.flip span').textContent = `${k + 1} of ${c.cards.length}`; }; paint();
   $('.flip').onclick = e => { const d = +e.target.dataset.d; if (d) { k = (k + d + c.cards.length) % c.cards.length; paint(); } };
 }
 
