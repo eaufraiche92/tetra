@@ -14,6 +14,7 @@ Plain HTML, CSS and JavaScript. No build step, no account, no tracking. Progress
 - `js/content-a.js` and `js/content-b.js`: cards, questions, pairs, rankings and calculations. In a multiple-choice question the first option is the right one.
 - `js/course.js`: the lessons.
 - `js/brand.js`: the name and the logo. `icon.svg`, `index.html` and this file repeat them.
+- `js/labels.js`: the names printed under the structures.
 - `js/figures.js`: the structures (generated file).
 - `js/store.js`: saved progress. An online leaderboard would plug in here.
 
