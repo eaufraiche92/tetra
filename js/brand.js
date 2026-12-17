@@ -1,0 +1,5 @@
+/* Name and logo live here. The tab title, icon.svg, index.html and README repeat the name. */
+const BRAND = {
+  name: 'Tetra',
+  logo: '<svg aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#C8141E"/><path d="M32 30V9" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 30L12.27 37.18" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 30L34.78 55.38L44.67 52.17Z" fill="#fff"/><path d="M38.28 33.98L39.42 30.47" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M41.98 36.19L43.71 30.86" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M45.68 38.39L48.00 31.25" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M49.38 40.59L52.28 31.65" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M53.08 42.79L56.57 32.04" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
