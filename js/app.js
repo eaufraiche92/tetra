@@ -128,5 +128,7 @@ function route() {
   scrollTo(0, 0); if (after) after();
 }
 addEventListener('hashchange', route);
+/* a link to the page we are already on (leaving the daily quiz or a review) does not change the address: redraw by hand */
+document.addEventListener('click', e => { const l = e.target.closest('a[href^="#/"]'); if (l && l.getAttribute('href') === location.hash && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); route(); } });
 let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw && $('.stage')) { rw = innerWidth; const s = $('.stage'); s.outerHTML = stage(); } });
 route();
