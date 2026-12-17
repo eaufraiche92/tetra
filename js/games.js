@@ -21,7 +21,7 @@ const Pool = {
   rank: c => [...c.order.map((_, i) => `${c.id}:order:${i}`), ...c.sort.map((_, i) => `${c.id}:sort:${i}`)],
   mech: c => [...(c.steps || []).map((_, i) => `${c.id}:steps:${i}`), ...(c.arrow || []).map(k => `${c.id}:arrow:${k}`)],
   mo: c => (c.mo || []).map((_, i) => `${c.id}:mo:${i}`),
-  build: c => c.build ? BUILD.map((_, i) => `${c.id}:build:${i}`) : [],
+  build: c => (c.build || []).map(i => `${c.id}:build:${i}`),
   calc: c => (c.calc || []).map(k => `${c.id}:calc:${k}`),
   draw: c => c.draw.map((_, i) => `${c.id}:draw:${i}`)
 };

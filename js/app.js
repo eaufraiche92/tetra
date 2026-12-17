@@ -16,13 +16,21 @@ const bond = c => { const p = stars(c) / maxStars(c); return p >= .8 ? 3 : p >= 
 const starRow = n => `<span class="stars" aria-label="${n} of 3 stars">${[0, 1, 2].map(i => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.2 5.7L10 14.6l-5.2 2.9L6 11.8 1.7 7.8l5.8-.7z" class="${i < n ? 'on' : ''}"/></svg>`).join('')}</span>`;
 const main = $('#main'); const EPOCH = dnum('2026-12-17');
 
+/* questions that moved to another chapter keep their place in Mistakes, unknown ones are dropped */
+const MOVED = { 'names:mcq:5': 'substitution:mcq:15', 'names:mcq:6': 'isomers:mcq:12', 'names:mcq:7': 'carbonyls:mcq:16', 'names:order:0': 'energy:order:4', 'names:match:lg': 'energy:match:lg', 'nomenclature:mcq:11': 'isomers:mcq:13', 'nomenclature:build:20': 'isomers:build:20', 'nomenclature:build:21': 'isomers:build:21' };
+(() => {
+  const all = new Set(CH.flatMap(c => Object.values(Pool).flatMap(f => f(c)))), m = Store.s.miss, out = {}, old = !Store.s.v;
+  Object.keys(m).forEach(k => { const n = old ? MOVED[k] || k.replace(/^names:deck:lg-/, 'energy:deck:lg-') : k; if (all.has(n)) out[n] = 1; });
+  if (old || Object.keys(out).length !== Object.keys(m).length) { Store.s.miss = out; Store.s.v = 2; Store.save(); }
+})();
+
 /* ---------- daily quiz: same questions for everyone on a given date ---------- */
 function dailyIds(date) {
   const r = rng('curly' + date), take = p => p[Math.floor(r() * p.length)], any = f => { const cs = CH.filter(c => f(c).length); const c = cs[Math.floor(r() * cs.length)]; return take(f(c)); };
   const one = CH.map(c => take(Pool.mcq(c)));
   const deck = shuf(CH.filter(c => c.decks.length), r).slice(0, 2).map(c => take(Pool.deck(c)));
   const list = [...shuf([...one, ...deck], r)];
-  const extra = [any(Pool.match), any(c => c.order.map((_, i) => `${c.id}:order:${i}`)), any(c => c.sort.map((_, i) => `${c.id}:sort:${i}`)), any(c => (c.arrow || []).map(k => `${c.id}:arrow:${k}`)), take(Pool.build(chap('nomenclature'))), any(Pool.calc), any(Pool.draw)];
+  const extra = [any(Pool.match), any(c => c.order.map((_, i) => `${c.id}:order:${i}`)), any(c => c.sort.map((_, i) => `${c.id}:sort:${i}`)), any(c => (c.arrow || []).map(k => `${c.id}:arrow:${k}`)), any(Pool.build), any(Pool.calc), any(Pool.draw)];
   extra.forEach((x, i) => list.splice(2 + i * 3, 0, x));
   return list;
 }

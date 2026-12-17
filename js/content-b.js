@@ -32,7 +32,7 @@ CH.push({
     ['Which substrate never reacts by S_{N}1 or S_{N}2?', ['#m_chlorobenzene', '#x_bncl', '#x_tbucl', '#x_allylbr'], 'The leaving group sits on an sp^{2} carbon.'],
     ['Which reacts fastest by S_{N}2?', ['#x_mebr', '#x_iprbr', '#x_br3bu', '#x_ibubr'], 'The least crowded carbon wins.'],
     ['Why must an acid be added to turn ROH into RCl?', ['water is a better leaving group than OH^{–}', 'the acid is a nucleophile', 'it makes a carbanion', 'it removes the chloride'], 'Protonation turns OH into OH_{2}^{+}.'],
-    ['Which side reaction always competes with S_{N}1?', ['E1', 'E1cB', 'S_{N}2', 'S_{E}Ar'], 'Both go through the same carbocation.'],
+    ['Which side reaction always competes with S_{N}1?', ['E1', 'E1cB', 'S_{N}2', 'an addition'], 'Both go through the same carbocation.'],
     ['An allylic cation reacts with a nucleophile. How many substitution products can form?', ['two', 'one', 'none', 'four'], 'The + charge is shared between two carbons.'],
     ['In the Lucas test, which alcohol reacts at once?', ['a tertiary alcohol', 'a primary alcohol', 'methanol', 'ethanol'], 'S_{N}1: the cation must be stable.'],
     ['Williamson synthesis: what reacts with what?', ['alkoxide + alkyl halide', 'alcohol + acid', 'amine + acyl chloride', 'alkene + water'], 'S_{N}2, gives R–O–R’.'],
@@ -40,9 +40,10 @@ CH.push({
     ['A strong nucleophile opens an epoxide. Which carbon does it attack?', ['the less substituted one', 'the more substituted one', 'both equally', 'the oxygen'], 'S_{N}2 rules: least crowded.'],
     ['What is the “pentavalent” species in S_{N}2?', ['a transition state', 'an intermediate', 'the product', 'a carbanion'], 'You cannot isolate it. It has no valley on the profile.', 'ts_sn2'],
     ['Which is a nucleophile but a weak base?', ['I^{–}', 'LDA', 'DBU', 'tBuO^{–}'], 'Ideal for clean substitution.'],
-    ['Inversion always changes R into S. True?', ['No, the priorities may change too', 'Yes, always', 'Only for bromides', 'Only in water'], 'Redo the CIP ranking on the product.']
+    ['Inversion always changes R into S. True?', ['No, the priorities may change too', 'Yes, always', 'Only for bromides', 'Only in water'], 'Redo the CIP ranking on the product.'],
+    ['Which base is strong but too bulky to act as a nucleophile?', ['LDA', 'NaCN', 'NaSH', 'NaI'], 'Lithium diisopropylamide: two isopropyl groups shield the nitrogen.']
   ],
-  draw: [['S_{N}2 with stereochemistry: substrate, arrow, product', 'd_sn2'], ['S_{N}2 transition state', 'ts_sn2'], ['trityl cation', 'c_trityl']]
+  draw: [['S_{N}2 with stereochemistry: substrate, arrow, product', 'd_sn2'], ['S_{N}2 transition state', 'ts_sn2'], ['trityl cation', 'c_trityl'], ['LDA', 'bs_lda'], ['DBU', 'bs_dbu']]
 });
 
 CH.push({
@@ -52,7 +53,7 @@ CH.push({
     { t: 'Reactivity', b: '**acyl chloride > anhydride > aldehyde > ketone > ester > amide > carboxylate**. Pulling groups help, +M groups slow it down.' },
     { t: 'Acid-catalysed esterification', b: 'Protonate C=O, alcohol attacks, move a proton, water leaves, lose H^{+}. Every step is reversible: remove water to push it forward.', f: ['st_e1', 'st_e3', 'st_e6'] },
     { t: 'Acetals', b: 'Aldehyde + 2 ROH with acid: **hemiacetal**, then **acetal**. Acetals protect a C=O. They survive base and fall apart in aqueous acid.', f: ['d_hemi'] },
-    { t: 'Aldol', b: 'Base takes an **α-H**, the enolate attacks another C=O: β-hydroxycarbonyl. With heat, OH leaves by **E1cB** and gives a C=C conjugated with C=O.', f: ['st_l2', 'st_l4', 'st_l6'] },
+    { t: 'Aldol', b: 'The α-carbon is the one next to C=O. Base takes an **α-H**, the enolate attacks another C=O: β-hydroxycarbonyl. With heat, OH leaves by **E1cB** and gives a C=C conjugated with C=O.', f: ['st_l2', 'st_l4', 'st_l6'] },
     { t: 'Grignard and hydride', b: 'RMgX or H^{–} with: methanal → primary, aldehyde → secondary (primary with H^{–}), ketone → tertiary (secondary with H^{–}). Ester + 2 RMgX → tertiary. CO_{2} + RMgX → acid.' }
   ],
   decks: [],
@@ -90,7 +91,8 @@ CH.push({
     ['Which aldehyde reacts fastest with a nucleophile?', ['4-nitrobenzaldehyde', 'benzaldehyde', '4-methoxybenzaldehyde', '4-methylbenzaldehyde'], 'The –M group makes the C=O carbon poorer in electrons.'],
     ['A nucleophile adds to butanone and makes a stereocentre. The product is…', ['racemic', 'pure R', 'pure S', 'meso'], 'Both faces of the flat C=O are attacked equally.'],
     ['How do you push an esterification forward?', ['remove the water', 'add more water', 'add a base', 'cool it down'], 'A closed system stops at about 60 % ester.'],
-    ['Saponification of an ester gives…', ['carboxylate + alcohol', 'acid + ether', 'aldehyde + alcohol', 'anhydride + water'], 'The last proton transfer makes it irreversible.']
+    ['Saponification of an ester gives…', ['carboxylate + alcohol', 'acid + ether', 'aldehyde + alcohol', 'anhydride + water'], 'The last proton transfer makes it irreversible.'],
+    ['What does DCC do?', ['activates an acid so it can form an amide', 'reduces a ketone', 'brominates an arene', 'protects an aldehyde'], 'It also binds the water that is released.']
   ],
   draw: [['hemiacetal', 'fg_hemiacetal'], ['acetal', 'fg_acetal'], ['the cyclic acetal of R–CHO and ethylene glycol', 'st_a6'], ['an aldol product (R, R’)', 'st_l4'], ['the enolate of a methyl ketone', 'st_l2'], ['the oxocarbenium ion', 'st_a5']]
 });
@@ -105,7 +107,7 @@ CH.push({
     { t: 'Halohydrins', b: 'With Br_{2} or NBS in water, water wins the second step. **OH on the more substituted carbon**, Br on the other.', f: ['m_isobutylene', 'x_bromohyd'] }
   ],
   decks: [],
-  match: [{ t: 'Propene plus…', pairs: [['HBr', '2-bromopropane'], ['HBr, peroxide, heat', '1-bromopropane'], ['H₂O, H₂SO₄', 'propan-2-ol'], ['Br₂', '1,2-dibromopropane'], ['Br₂ in water', '1-bromopropan-2-ol']] }],
+  match: [{ t: 'Propene plus…', pairs: [['HBr', '2-bromopropane'], ['H₂O, H₂SO₄', 'propan-2-ol'], ['Br₂', '1,2-dibromopropane'], ['Br₂ in water', '1-bromopropan-2-ol']] }],
   order: [
     { q: 'Rank by reactivity with an electrophile', hi: 'Fastest', lo: 'Slowest', items: ['vinyl ether, CH_{2}=CH–OR', '2-methylpropene', 'propene', 'vinyl chloride, CH_{2}=CH–Cl'], why: 'More electron density in the π bond, more nucleophilic.' }
   ],
@@ -113,7 +115,7 @@ CH.push({
     { q: 'Hydration of propene in acid', s: [['st_h1', 'alkene'], ['st_h2', 'carbocation'], ['st_h3', 'water has added'], ['st_h4', 'alcohol']] },
     { q: 'Bromination of ethene', s: [['st_b1', 'alkene'], ['st_b2', 'bromonium ion'], ['st_b3', 'dibromide']] }
   ],
-  sort: [{ q: 'Where does the new group (not H) go?', bins: ['More substituted C', 'Less substituted C'], items: [['Br from HBr', 0], ['Cl from HCl', 0], ['OH from H_{2}O/H^{+}', 0], ['OH from Br_{2}/H_{2}O', 0], ['Br from HBr + peroxide', 1], ['Br from Br_{2}/H_{2}O', 1]], why: 'The electrophile goes to the less substituted carbon. In HBr + peroxide, Br• arrives first.' }],
+  sort: [{ q: 'Where does this part go?', bins: ['More substituted C', 'Less substituted C'], items: [['Br from HBr', 0], ['Cl from HCl', 0], ['OH from H_{2}O/H^{+}', 0], ['OH from Br_{2}/H_{2}O', 0], ['H from HBr', 1], ['H from H_{2}O/H^{+}', 1], ['Br from Br_{2}/H_{2}O', 1]], why: 'H goes to the carbon with more H, the other part to the more substituted one. With Br_{2} in water, Br adds first and water then opens the bromonium ion at the more substituted carbon.' }],
   arrow: ['a_hbr', 'a_br2', 'a_bromonium'],
   arrowQ: { a_hbr: 'HBr adds to propene, step 1', a_br2: 'Br_{2} meets an alkene', a_bromonium: 'Water opens a bromonium ion' },
   mcq: [
@@ -234,7 +236,7 @@ CH.push({
   decks: [deck('poly', 'polymer', [['p_pe', 'PE', 'polyethylene'], ['p_pp', 'PP', 'polypropylene'], ['p_pvc', 'PVC', 'poly(vinyl chloride)'], ['p_ptfe', 'PTFE', 'Teflon'], ['p_ps', 'PS', 'polystyrene'], ['p_paa', 'PAA', 'poly(acrylic acid)'], ['p_pmma', 'PMMA', 'poly(methyl methacrylate)'], ['p_pan', 'PAN', 'polyacrylonitrile'], ['p_pib', 'PIB', 'polyisobutylene'], ['p_pb', 'PB', 'polybutadiene'], ['p_pi', 'PI', 'polyisoprene'], ['p_pla', 'PLA', 'poly(lactic acid)'], ['p_pcl', 'PCL', 'polycaprolactone'], ['p_pet', 'PET', 'poly(ethylene terephthalate)'], ['p_pbs', 'PBS', 'poly(butylene succinate)'], ['p_pa66', 'PA 6,6', 'nylon 6,6'], ['p_pu', 'PU', 'polyurethane'], ['p_pc', 'PC', 'polycarbonate']])],
   match: [
     { t: 'Functional groups to polymer', pairs: [['acid + alcohol', 'polyester'], ['acid + amine', 'polyamide'], ['isocyanate + alcohol', 'polyurethane'], ['epoxide + amine', 'poly(ether amine)'], ['phosgene + diol', 'polycarbonate']] },
-    { t: 'Monomers to polymer', pairs: [['terephthalic acid + ethylene glycol', 'PET'], ['adipic acid + hexane-1,6-diamine', 'nylon 6,6'], ['succinic acid + butane-1,4-diol', 'PBS'], ['lactide', 'PLA'], ['ε-caprolactone', 'PCL']] },
+    { t: 'Monomers to polymer', pairs: [['terephthalic acid + ethylene glycol', 'PET'], ['adipic acid + hexane-1,6-diamine', 'nylon 6,6'], ['succinic acid + butane-1,4-diol', 'PBS'], ['lactic acid (or lactide)', 'PLA'], ['ε-caprolactone', 'PCL']] },
     { t: 'Tensile test', pairs: [['slope at the start', 'Young’s modulus'], ['end of the elastic zone', 'yield strength'], ['highest stress', 'ultimate strength'], ['area under the curve', 'energy at break']] }
   ],
   order: [{ q: 'Rank by chain length', hi: 'Longest', lo: 'Shortest', items: ['polyethylene plastic', 'paraffin wax', 'motor oil', 'gasoline', 'propane'], why: 'More than 1000 C, 20 to 50, 16 to 25, 5 to 15, 3.' }],

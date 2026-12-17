@@ -3,7 +3,8 @@
 const LABEL = {
   m_benzene: ['benzene', '6 π electrons'], m_cp_anion: ['cyclopentadienyl anion', '6 π electrons'], m_tropylium: ['tropylium cation', '6 π electrons'],
   m_pyridine: ['pyridine', 'lone pair not counted'], m_pyrrole: ['pyrrole', 'lone pair counted'],
-  n_13: ['4-(propan-2-yl)octane'], n_12: ['4-(1-chloroethyl)heptane'], n_10: ['propan-2-yl ethanoate', 'isopropyl acetate'],
+  n_1: ['C_{5}H_{12}O', '5 carbons, 12 hydrogens'], n_20: ['(2E)-3-methylpent-2-enoic acid'],
+  n_13: ['4-(propan-2-yl)octane'], n_12: ['4-(1-chloroethyl)heptane'], n_10: ['propan-2-yl ethanoate'],
   ez_z_but: ['(Z)-but-2-ene'], ez_e_but: ['(E)-but-2-ene'], s_rbr: ['(2R)-2-bromopropanoic acid'], s_sbr: ['(2S)-2-bromopropanoic acid'], x_meso: ['meso-2,3-dibromobutane', '(2R,3S)'],
   c_trityl: ['trityl cation'], c_benzyl: ['benzyl cation'], c_allyl: ['allyl cation'], c_tert: ['tert-butyl cation', 'tertiary'], c_sec: ['isopropyl cation', 'secondary'], c_prim: ['propyl cation', 'primary'], r_tert: ['tert-butyl radical', 'tertiary'],
   a_sn1a: ['1. LG leaves', 'slow'], a_sn1b: ['2. Nu attacks the cation', 'fast'], d_sn2: ['inversion in one step'], a_e2: ['E2: base and substrate'], a_an: ['nucleophile and carbonyl'],
