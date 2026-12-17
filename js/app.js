@@ -37,8 +37,8 @@ function dailyIds(date) {
 
 /* ---------- shell ---------- */
 function shell(page) {
-  const m = Object.keys(Store.s.miss).length, n = Store.streak(), st = state(), cur = x => page === x ? 'aria-current="page"' : '';
-  $('#top').innerHTML = `<div class="wrap"><a class="logo" href="#/">${BRAND.logo}${BRAND.name}</a><nav aria-label="Main"><a href="#/" ${cur('home')}>Play</a><a href="#/course" ${cur('course')}>Course</a><a href="#/daily" ${cur('daily')}>Daily</a><a href="#/mistakes" ${cur('mistakes')}>Mistakes${m ? ` <span class="count">${m}</span>` : ''}</a><a href="#/exam" ${cur('exam')}>Exam</a></nav><div class="side"><a class="pill ${st}" href="#/daily"><b>${n}</b><span>day streak<small>${st === 'done' ? 'done for today' : st === 'risk' ? left() + ' left' : n ? 'play today' : 'start today'}</small></span></a><button id="snd" class="txt" aria-pressed="${Store.s.sound}">Sound ${Store.s.sound ? 'on' : 'off'}</button></div></div>`;
+  const n = Store.streak(), st = state(), cur = x => page === x ? 'aria-current="page"' : '';
+  $('#top').innerHTML = `<div class="wrap"><a class="logo" href="#/">${BRAND.logo}${BRAND.name}</a><nav aria-label="Main"><a href="#/" ${cur('home')}>Play</a><a href="#/course" ${cur('course')}>Course</a><a href="#/daily" ${cur('daily')}>Daily</a><a href="#/mistakes" ${cur('mistakes')}>Mistakes</a><a href="#/exam" ${cur('exam')}>Exam</a></nav><div class="side"><a class="pill ${st}" href="#/daily"><b>${n}</b><span>day streak<small>${st === 'done' ? 'done for today' : st === 'risk' ? left() + ' left' : n ? 'play today' : 'start today'}</small></span></a><button id="snd" class="txt" aria-pressed="${Store.s.sound}">Sound ${Store.s.sound ? 'on' : 'off'}</button></div></div>`;
   $('#snd').onclick = () => { Store.s.sound = !Store.s.sound; Store.save(); shell(page); beep(true); };
   $('#foot').innerHTML = `<div class="wrap"><p>Made by students, for students. Not an official EPFL site. Your progress stays in this browser.</p></div>`;
   $('#foot').hidden = $('#top').hidden = page === 'game';
@@ -92,7 +92,7 @@ function game(id, mode) {
   play(main, { title: `${c.t}, ${m.t}`, ids, seed: String(Math.random()), ...(m.o || {}), back: `#/c/${id}`, onEnd: ({ res, best, dead }) => {
     const ok = res.filter(Boolean).length, p = ok / ids.length, st = dead ? 0 : p >= .9 ? 3 : p >= .7 ? 2 : p >= .4 ? 1 : 0, was = complete(c), fresh = Store.star(id, mode, st), done = complete(c) && !was;
     shell(''); const next = modesOf(c)[(modesOf(c).indexOf(m) + 1) % modesOf(c).length];
-    main.innerHTML = `<section class="wrap end">${done ? seal : ''}<h1>${done ? 'Chapter complete' : dead ? 'Out of lives' : p === 1 ? 'Perfect run' : p >= .7 ? 'Well done' : 'Keep going'}</h1><div class="bigstars">${starRow(st)}</div><p class="lead">${ok} of ${ids.length} right${best >= 3 ? `, best series ${best}` : ''}.${done ? ` Every badge of ${c.t} is green.` : fresh && st === 3 ? ' Badge won.' : fresh ? ' New best.' : ''}</p>${ok < res.length ? '<p>The ones you missed are saved in Mistakes.</p>' : ''}<div class="row"><button class="btn" id="again">Play again</button><a class="btn ghost" href="#/c/${id}/${next.id}">Next: ${next.t}</a><a class="txt" href="#/c/${id}">Back to the chapter</a></div>${Store.today() ? '' : `<a class="remind" href="#/daily"><b>${Store.streak()}</b><span>${Store.streak() ? `Your ${Store.streak()}-day streak still needs today’s quiz` : 'Start a streak with today’s quiz'}<small>${left()} left</small></span></a>`}</section>`;
+    main.innerHTML = `<section class="wrap end">${done ? seal : ''}<h1>${done ? 'Chapter complete' : dead ? 'Out of lives' : p === 1 ? 'Perfect run' : p >= .7 ? 'Well done' : 'Keep going'}</h1><div class="bigstars">${starRow(st)}</div><p class="lead">${ok} of ${ids.length} right${best >= 3 ? `, best series ${best}` : ''}.${done ? ` Every badge of ${c.t} is green.` : fresh && st === 3 ? ' Badge won.' : fresh ? ' New best.' : ''}</p>${ok < res.length ? '<p>The ones you missed are saved in <a href="#/mistakes">Mistakes</a>.</p>' : ''}<div class="row"><button class="btn" id="again">Play again</button><a class="btn ghost" href="#/c/${id}/${next.id}">Next: ${next.t}</a><a class="txt" href="#/c/${id}">Back to the chapter</a></div>${Store.today() ? '' : `<a class="remind" href="#/daily"><b>${Store.streak()}</b><span>${Store.streak() ? `Your ${Store.streak()}-day streak still needs today’s quiz` : 'Start a streak with today’s quiz'}<small>${left()} left</small></span></a>`}</section>`;
     $('#again').onclick = () => { shell('game'); game(id, mode); };
   } });
 }
@@ -118,14 +118,6 @@ function dailyDone(t, no, fresh, gained) {
   if (fresh && !still()) { const el = $('.big-n'); el.textContent = n - 1; setTimeout(() => { el.textContent = n; el.classList.add('bump'); }, 700); }
   const cd = () => { const e = $('#cd'); if (!e) return clearInterval(iv); e.textContent = left(); }, iv = setInterval(cd, 2e4); cd();
   $('#share').onclick = async e => { const b = e.currentTarget; try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text: txt }); else { await navigator.clipboard.writeText(txt); b.textContent = 'Copied'; } } catch (x) { if (x.name !== 'AbortError') b.textContent = 'Copying is blocked here'; } setTimeout(() => { b.textContent = 'Share my result'; }, 1800); };
-}
-
-function mistakes() {
-  const ids = Object.keys(Store.s.miss).filter(x => chap(x.split(':')[0]));
-  if (!ids.length) { main.innerHTML = '<section class="wrap end"><h1>No mistakes waiting</h1><p class="lead">Questions you miss land here. Answer one correctly and it leaves the list.</p><a class="btn" href="#/">Choose a chapter</a></section>'; return; }
-  const by = CH.map(c => [c, ids.filter(x => x.startsWith(c.id + ':')).length]).filter(x => x[1]);
-  main.innerHTML = `<section class="wrap end"><h1>${ids.length} to review</h1><p class="lead">Answer one correctly and it leaves the list.</p><ul class="bych">${by.map(([c, n]) => `<li><a href="#/c/${c.id}">${c.t}</a><span>${n}</span></li>`).join('')}</ul><button class="btn big" id="go">Review ${Math.min(10, ids.length)}</button></section>`;
-  $('#go').onclick = () => { shell('game'); const set = shuf(ids).slice(0, 10); play(main, { title: 'Mistakes', source: true, ids: set, seed: String(Math.random()), back: '#/mistakes', onEnd: () => { shell('mistakes'); mistakes(); } }); };
 }
 
 function exam() {

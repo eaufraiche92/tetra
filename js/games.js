@@ -28,6 +28,14 @@ const Pool = {
 const head = (t, hint) => `<h2 class="ask">${t}</h2>${hint ? `<p class="hint">${hint}</p>` : ''}`;
 
 /* ---------- widgets ---------- */
+/* one curly arrow from hotspot n to hotspot m; it starts and stops clear of the letters */
+const arc = (h, n, m) => {
+  const p = h[n], q = h[m], dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, b = Math.min(26, 10 + L * .28), up = dx >= 0 ? 1 : -1;
+  const mx = (p[0] + q[0]) / 2 + dy / L * b * up, my = (p[1] + q[1]) / 2 - dx / L * b * up, letter = x => !/bond|^C\b|^C[^l]|ring|alkene/i.test(x);
+  const v = Math.atan2(my - p[1], mx - p[0]), u = Math.atan2(q[1] - my, q[0] - mx), so = letter(n) ? Math.min(10, L * .3) : 0, eo = letter(m) ? Math.min(10, L * .42) : 5;
+  const s = [p[0] + Math.cos(v) * so, p[1] + Math.sin(v) * so], e = [q[0] - Math.cos(u) * eo, q[1] - Math.sin(u) * eo], hd = t => `${(e[0] - Math.cos(u + t) * 8).toFixed(1)},${(e[1] - Math.sin(u + t) * 8).toFixed(1)}`;
+  return `<g class="drawn"><path d="M${s.map(x => x.toFixed(1)).join(' ')}Q${mx.toFixed(1)} ${my.toFixed(1)} ${(e[0] - Math.cos(u) * 5).toFixed(1)} ${(e[1] - Math.sin(u) * 5).toFixed(1)}"/><polygon points="${e.map(x => x.toFixed(1))} ${hd(.42)} ${hd(-.42)}"/></g>`;
+};
 const W = {
   mcq(c, key, r, box, done) { const [q, o, why, f] = c.mcq[key]; choice(box, r, { q: fmt(q), f, o, why: fmt(why) }, done); },
   deck(c, key, r, box, done) {
@@ -71,14 +79,13 @@ const W = {
     const [x0, y0, vw, vh] = f[2].split(' ').map(Number), P = 16;
     box.innerHTML = head(fmt(c.arrowQ[key]), `Draw ${a.length > 1 ? `the ${a.length} curly arrows` : 'the curly arrow'}. Tap where the electrons start, then where they go.`) + `<div class="lab"><svg viewBox="${x0 - P} ${y0 - P} ${vw + 2 * P} ${vh + 2 * P}" style="max-width:${Math.round((vw + 2 * P) * Z)}px">${f[3]}<g class="arrows"></g>${Object.entries(h).map(([n, [x, y]]) => `<g class="hot" tabindex="0" role="button" aria-label="${esc(n)}" data-n="${esc(n)}"><circle cx="${x}" cy="${y}" r="9"/></g>`).join('')}</svg><p class="status" aria-live="polite">Start point?</p></div>`;
     const st = $('.status', box), layer = $('.arrows', box);
-    const arc = (p, q) => { const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, b = Math.min(26, 10 + L * .28), up = dx >= 0 ? 1 : -1; let mx = (p[0] + q[0]) / 2 + dy / L * b * up, my = (p[1] + q[1]) / 2 - dx / L * b * up; const u = Math.atan2(q[1] - my, q[0] - mx), e = [q[0] - Math.cos(u) * 5, q[1] - Math.sin(u) * 5]; const hd = t => `${(e[0] - Math.cos(u + t) * 8).toFixed(1)},${(e[1] - Math.sin(u + t) * 8).toFixed(1)}`; return `<g class="drawn"><path d="M${p[0]} ${p[1]}Q${mx.toFixed(1)} ${my.toFixed(1)} ${(e[0] - Math.cos(u) * 5).toFixed(1)} ${(e[1] - Math.sin(u) * 5).toFixed(1)}"/><polygon points="${e.map(v => v.toFixed(1))} ${hd(.42)} ${hd(-.42)}"/></g>`; };
     const tap = g => {
       if (fin) return; const n = g.dataset.n;
       if (from === null) { from = n; g.classList.add('on'); st.textContent = `From ${n} to…?`; return; }
       $('.hot.on', box)?.classList.remove('on'); if (from === n) { from = null; st.textContent = 'Start point?'; return; }
       const i = left.findIndex(q => q[0] === from && q[1] === n);
-      if (i >= 0) { const q = left.splice(i, 1)[0]; found.push(q); layer.innerHTML += arc(h[q[0]], h[q[1]]); beep(true); st.textContent = q[2]; if (!left.length) { fin = true; box.querySelector('.lab').classList.add('fin'); done({ ok: bad <= 1, why: found.map(q => esc(q[2])).join('<br>') }); } }
-      else { bad++; beep(false); const L = $('.lab', box); L.classList.remove('shake'); void L.offsetWidth; L.classList.add('shake'); const rev = left.some(q => q[0] === n && q[1] === from); st.textContent = rev ? 'Right pair, wrong direction: arrows follow the electrons.' : `Not from ${from} to ${n}. Start from an electron pair: a lone pair or a bond.`; if (bad >= 4) { fin = true; left.forEach(q => { layer.innerHTML += arc(h[q[0]], h[q[1]]); }); L.classList.add('fin'); done({ ok: false, why: a.map(q => `<b>${esc(q[0])} to ${esc(q[1])}.</b> ${esc(q[2])}`).join('<br>') }); } }
+      if (i >= 0) { const q = left.splice(i, 1)[0]; found.push(q); layer.innerHTML += arc(h, q[0], q[1]); beep(true); st.textContent = q[2]; if (!left.length) { fin = true; box.querySelector('.lab').classList.add('fin'); done({ ok: bad <= 1, why: found.map(q => esc(q[2])).join('<br>') }); } }
+      else { bad++; beep(false); const L = $('.lab', box); L.classList.remove('shake'); void L.offsetWidth; L.classList.add('shake'); const rev = left.some(q => q[0] === n && q[1] === from); st.textContent = rev ? 'Right pair, wrong direction: arrows follow the electrons.' : `Not from ${from} to ${n}. Start from an electron pair: a lone pair or a bond.`; if (bad >= 4) { fin = true; left.forEach(q => { layer.innerHTML += arc(h, q[0], q[1]); }); L.classList.add('fin'); done({ ok: false, why: a.map(q => `<b>${esc(q[0])} to ${esc(q[1])}.</b> ${esc(q[2])}`).join('<br>') }); } }
       from = null;
     };
     box.onclick = e => { const g = e.target.closest('.hot'); if (g) tap(g); };
@@ -167,7 +174,7 @@ function play(root, { title, ids, seed, lives = 0, clock = 0, start = [], source
       Store.mark(id, a.ok); i++; bar(); onAnswer && onAnswer(res);
       const last = i >= ids.length || (lives && life <= 0);
       fb.className = 'fb ' + (a.ok ? 'good' : 'bad'); fb.hidden = false;
-      fb.innerHTML = `<div class="in"><div><strong>${a.ok ? (combo >= 3 ? `${combo} in a row` : ['Right', 'Correct', 'Nice'][i % 3]) : 'Not this time'}</strong><p>${a.why}</p>${source ? `<small>From ${esc(chap(cid).t)}</small>` : ''}</div><button class="btn ${a.ok ? 'green' : 'red'}">${last ? 'See result' : 'Continue'}</button></div>`;
+      fb.innerHTML = `<div class="in"><div><strong>${a.ok ? (combo >= 3 ? `${combo} in a row` : ['Right', 'Correct', 'Nice'][i % 3]) : 'Not this time'}</strong><p>${a.why}</p>${source ? `<small>From ${esc(chap(cid).t)}</small>` : ''}</div><button class="btn ${a.ok ? 'green' : 'red'}">${last ? 'Finish' : 'Continue'}</button></div>`;
       const b = $('.btn', fb); b.onclick = next; b.focus({ preventScroll: true });
     });
     scrollTo(0, 0);
