@@ -15,6 +15,7 @@ Plain HTML, CSS and JavaScript. No build step, no account, no tracking. Progress
 - `js/course.js`: the lessons.
 - `js/brand.js`: the name and the logo. `icon.svg`, `index.html` and this file repeat them.
 - `js/labels.js`: the names printed under the structures.
+- `js/badges.js`: the game badges and the chapter seal.
 - `js/figures.js`: the structures (generated file).
 - `js/store.js`: saved progress. An online leaderboard would plug in here.
 
