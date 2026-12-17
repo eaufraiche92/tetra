@@ -22,3 +22,7 @@ Plain HTML, CSS and JavaScript. No build step, no account, no tracking. Progress
 Font: Atkinson Hyperlegible Next, SIL Open Font License (see `fonts/LICENSE.txt`).
 
 Not an official EPFL site.
+
+## After a change
+
+Run `python3 bump.py`, then commit. It stamps the files so that visitors get the new version straight away.
